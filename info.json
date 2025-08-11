@@ -1,0 +1,10 @@
+{
+    "name": "Gian Augusto",
+    "social": ["https://github.com/gianaugusto"],
+    "source-code-repo": "https://github.com/gianaugusto/rinha-de-backend-2025",
+    "langs": ["go"],
+    "storages": [],
+    "messaging": [],
+    "load-balancers": [],
+    "other-technologies": ["gorilla/mux", "prometheus"]
+}
