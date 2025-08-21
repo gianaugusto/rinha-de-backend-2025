@@ -45,7 +45,7 @@ builder.Services.AddHttpClient("PaymentProcessor", (serviceProvider, client) =>
             _ =>
                 TimeSpan.FromMilliseconds(settings.RetryJitterMilliseconds) +
                 TimeSpan.FromMilliseconds(new Random().Next(0, settings.RetryJitterMilliseconds)));
-                
+
     return retryPolicy;
 });
 
@@ -59,6 +59,10 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Register the repository with Entity Framework
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 
+// Add memory cache
+builder.Services.AddMemoryCache();
+
+// Register the serializer options
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonSerializerContext.Default);
